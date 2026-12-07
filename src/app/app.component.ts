@@ -1,4 +1,5 @@
 import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
+import { CourseService } from './todo/course.service';
 
 @Component({
   selector: 'app-root',
@@ -9,9 +10,9 @@ import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
 export class AppComponent implements OnInit,AfterViewInit  {
 
   
-  
+  mydata:any;
 
-  constructor() {
+  constructor(private courseService:CourseService) {
 
   }
 
@@ -25,7 +26,8 @@ export class AppComponent implements OnInit,AfterViewInit  {
   }
 
   getdata(test:any) {
-    //alert(test)
+    alert(test)
+    this.courseService.getPerson(test).subscribe(item => this.mydata = item);
   }
 
   final(test:any) {
